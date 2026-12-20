@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Votre prédiction</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { height: 100%; margin: 0; background: #101114; color: #e8e8ec;
+               font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { min-height: 100%; display: flex; flex-direction: column; align-items: center;
+         justify-content: center; padding: 24px; box-sizing: border-box; text-align: center; }
+  h1 { font-size: 1.4rem; font-weight: 600; margin: 0 0 12px; }
+  p { margin: 0; color: #a9a9b3; line-height: 1.5; }
+  .point { width: 12px; height: 12px; border-radius: 50%; background: #7c8cff;
+           margin: 22px auto 0; animation: pulse 1.4s infinite ease-in-out; }
+  @keyframes pulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  img { max-width: 100%; max-height: 84vh; border-radius: 10px; box-shadow: 0 8px 40px #0008; cursor: zoom-in; }
+  img.grande { max-height: none; width: 100%; cursor: zoom-out; border-radius: 0; }
+  #debug { position: fixed; left: 8px; bottom: 8px; font-size: 11px; color: #6c6c78; }
+</style>
+</head>
+<body>
+<main id="scene">
+  <h1>Votre prédiction</h1>
+  <p>Elle apparaîtra ici dans un instant.</p>
+  <div class="point"></div>
+</main>
+<div id="debug"></div>
+
+<script>
+// À REMPLACER : adresse de l'application web Apps Script (se termine par /exec)
+const API_URL = 'https://script.google.com/macros/s/AKfycbyGckJdlxC3Do08PmJgeejc-DI732Yb2BgSn1lNL1Q9l5IS0jk1C3jifCWZXTpw6d5bZg/exec';
+
+const jeton = location.hash.slice(1);                 // le jeton reste dans le navigateur, hors journaux du site
+const debug = location.search.indexOf('debug') >= 0;  // ?debug affiche la méthode et le délai
+const scene = document.getElementById('scene');
+const zoneDebug = document.getElementById('debug');
+
+function jsonp(url) {
+  return new Promise(function (resolve, reject) {
+    const nom = 'cb' + Math.random().toString(36).slice(2);
+    const s = document.createElement('script');
+    const minuteur = setTimeout(function () { nettoyer(); reject(new Error('délai')); }, 15000);
+    function nettoyer() { clearTimeout(minuteur); delete window[nom]; s.remove(); }
+    window[nom] = function (d) { nettoyer(); resolve(d); };
+    s.onerror = function () { nettoyer(); reject(new Error('réseau')); };
+    s.src = url + '&callback=' + nom;
+    document.head.appendChild(s);
+  });
+}
+
+async function lire() {
+  const url = API_URL + '?action=get&token=' + encodeURIComponent(jeton) + '&_=' + Date.now();
+  const t0 = performance.now();
+  let methode = 'fetch';
+  let donnees;
+  try {
+    const r = await fetch(url);
+    donnees = await r.json();
+  } catch (e) {
+    methode = 'jsonp';
+    donnees = await jsonp(url);
+  }
+  if (debug) zoneDebug.textContent = methode + ' · ' + Math.round(performance.now() - t0) + ' ms';
+  return donnees;
+}
+
+function afficher(d) {
+  scene.innerHTML = '';
+  const img = document.createElement('img');
+  img.alt = 'Votre prédiction';
+  img.src = 'data:' + d.mime + ';base64,' + d.data;
+  img.onclick = function () { img.classList.toggle('grande'); };
+  scene.appendChild(img);
+}
+
+async function boucle() {
+  if (!jeton) {
+    scene.innerHTML = '<h1>Lien incomplet</h1><p>Ouvrez le lien tel qu’il figure dans votre e-mail.</p>';
+    return;
+  }
+  try {
+    const d = await lire();
+    if (d && d.state === 'revealed') { afficher(d); return; }
+  } catch (e) { /* on réessaie */ }
+  setTimeout(boucle, 6000);
+}
+boucle();
+</script>
+</body>
+</html>
