@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bagarre au casino</title>
+<style>
+  :root { --or: #c9a24a; --fond: #0f1a14; --papier: #e9e3d3; --doux: #a9b3a6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--papier);
+         font-family: Georgia, "Times New Roman", serif; line-height: 1.75; }
+  .bandeau { height: 38vh; min-height: 220px; background: url(../assets/tapis1.jpg) center/cover;
+             position: relative; }
+  .bandeau::after { content: ""; position: absolute; inset: 0;
+                    background: linear-gradient(180deg, #0f1a1488, #0f1a14); }
+  .titre { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 2; text-align: center; padding: 0 20px; }
+  .titre small { color: var(--or); letter-spacing: .25em; text-transform: uppercase; font-size: .72rem;
+                 font-family: system-ui, sans-serif; }
+  .titre h1 { margin: 6px 0 0; font-weight: 400; font-size: clamp(1.7rem, 7vw, 2.6rem); line-height: 1.2; }
+  article { max-width: 680px; margin: 0 auto; padding: 8px 22px 40px; }
+  .signature { color: var(--doux); font-size: .85rem; font-family: system-ui, sans-serif; margin: 6px 0 26px; }
+  p { margin: 0 0 18px; }
+  p:first-of-type::first-letter { float: left; font-size: 3.6rem; line-height: .9; padding: 6px 10px 0 0; color: var(--or); }
+  blockquote { margin: 26px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--or); color: #d6cfb8; font-style: italic; }
+  h2 { font-weight: 400; color: var(--or); font-size: 1.25rem; margin: 34px 0 10px; }
+  .temps { font-family: "Courier New", monospace; color: var(--or); letter-spacing: .04em; }
+  hr { border: 0; border-top: 1px solid #2c3d32; margin: 34px 0; }
+  .pied { text-align: center; color: var(--doux); font-size: .8rem; font-family: system-ui, sans-serif; padding: 10px 0 30px; }
+  /* La prédiction : tout en bas, invisible tant qu'elle n'est pas révélée. */
+  #prediction { display: none; max-width: 680px; margin: 0 auto; padding: 0 22px 90px; text-align: center; }
+  #prediction.visible { display: block; }
+  #prediction img { max-width: 100%; border: 6px solid #f3efe4; box-shadow: 0 14px 44px #000a; cursor: zoom-in;
+                    transform: rotate(-.6deg); }
+  #prediction img.grande { width: 100%; cursor: zoom-out; transform: none; }
+  #prediction figcaption { color: var(--doux); font-size: .9rem; margin-top: 14px; font-style: italic; }
+  #debug { position: fixed; left: 8px; bottom: 8px; font-size: 11px; color: #6f7a6d; }
+</style>
+</head>
+<body>
+<div class="bandeau"><div class="titre"><small>Chronique des salles de jeu</small>
+  <h1>Bagarre au <span data-casino>casino</span></h1></div></div>
+
+<!-- ======== À PERSONNALISER : le texte de l'histoire (le nom du casino vient de config.js : CASINO_NOM) ======== -->
+<article>
+  <div class="signature">Par la rédaction · Histoires de tripots et de tricheurs</div>
+
+  <p>Il y a des soirs où un casino bascule. Ce soir-là, au <span data-casino>Casino</span>, la salle était pleine,
+     les machines clignotaient, et personne n'a vu venir ce qui allait se passer à la table du fond.</p>
+
+  <p>Deux joueurs, deux habitués que le personnel connaissait bien, jouaient face à face depuis plus d'une heure.
+     L'un gagnait avec une régularité qui n'avait rien de la chance. L'autre, de plus en plus pâle, regardait
+     le sabot, puis les mains de son adversaire, puis le sabot encore.</p>
+
+  <blockquote>« Un joueur honnête gagne parfois. Un tricheur habile fait croire qu'il perd, juste assez. »</blockquote>
+
+  <h2>La bagarre</h2>
+  <p>Tout s'est joué en quelques secondes. Une carte retournée trop vite, un dé qui roule là où il ne devrait pas,
+     et le premier a saisi l'autre par le col. Les verres se sont renversés, les jetons ont volé, la table a tremblé.
+     Les croupiers ont reculé, les clients ont fait cercle, et le chef de salle n'a pas eu le temps d'appeler la sécurité.</p>
+
+  <p>La partie, elle, n'avait duré que <b class="temps" data-temps-digital>00:12.07</b> :
+     <span data-temps-texte>12 secondes et 07 centièmes</span> entre la dernière donne et le premier coup.
+     C'est le temps qu'indiquait encore le chronomètre du chef de salle, resté sur le comptoir.</p>
+
+  <h2>Ce que l'on a retrouvé</h2>
+  <p>La direction n'a jamais su lequel des deux avait triché, ni contre qui. Elle n'a gardé qu'un détail troublant :
+     sur la table, la main était déjà jouée. Quelqu'un avait choisi sa carte et lancé son dé bien avant que la partie
+     ne commence, comme s'il savait d'avance comment la soirée devait se terminer.</p>
+
+  <p>Un client a pris la scène en photo, une seconde avant l'arrivée de la sécurité. C'est cette image que l'on
+     se transmet depuis, de joueur en joueur, avec la même question : <em>et si le hasard n'existait pas ?</em></p>
+  <hr>
+  <div class="pied">Récit de fiction · Toute ressemblance avec des joueurs ou des établissements existants est fortuite</div>
+</article>
+<!-- ======== FIN DE L'HISTOIRE ======== -->
+
+<figure id="prediction">
+  <img id="image" alt="La scène, photographiée une seconde avant l'arrivée de la sécurité">
+  <figcaption>La scène, une seconde avant l'arrivée de la sécurité.</figcaption>
+</figure>
+<div id="debug"></div>
+<script src="../config.js"></script>
+<script src="../moteur.js"></script>
+</body>
+</html>

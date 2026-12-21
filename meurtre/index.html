@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>L'affaire du manoir Valmont</title>
+<style>
+  :root { --rouge: #9b2226; --fond: #15110f; --papier: #ece4d6; --doux: #a89f92; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--papier); font-family: Georgia, "Times New Roman", serif; line-height: 1.75; }
+  header { padding: 46px 22px 26px; text-align: center; background: linear-gradient(180deg, #2a1517, var(--fond)); }
+  header small { color: #d06b6e; letter-spacing: .28em; text-transform: uppercase; font-size: .72rem; font-family: system-ui, sans-serif; }
+  header h1 { margin: 8px 0 8px; font-weight: 400; font-size: clamp(1.8rem, 7.5vw, 2.8rem); line-height: 1.15; }
+  header p { margin: 0 auto; max-width: 34ch; color: var(--doux); font-style: italic; }
+  article { max-width: 700px; margin: 0 auto; padding: 8px 22px 30px; }
+  .signature { color: var(--doux); font-size: .85rem; font-family: system-ui, sans-serif; margin: 6px 0 26px; }
+  p { margin: 0 0 18px; }
+  h2 { font-weight: 400; color: #d06b6e; font-size: 1.3rem; margin: 40px 0 8px; border-bottom: 1px solid #3a2b2b; padding-bottom: 6px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin: 16px 0 6px; }
+  .fiche { background: #1f1816; border: 1px solid #3a2b2b; border-radius: 6px; overflow: hidden; }
+  .fiche img { width: 100%; display: block; aspect-ratio: 364 / 413; object-fit: cover; }
+  .fiche div { padding: 9px 11px 12px; }
+  .fiche b { display: block; font-weight: 400; font-size: 1rem; }
+  .fiche i { color: #d06b6e; font-size: .8rem; font-style: normal; font-family: system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+  .fiche span { display: block; color: var(--doux); font-size: .83rem; line-height: 1.45; margin-top: 5px; }
+  .pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+  .pieces figure { margin: 0; }
+  .pieces img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; display: block; }
+  .pieces figcaption { font-size: .8rem; color: var(--doux); text-align: center; font-family: system-ui, sans-serif; margin-top: 4px; }
+  .temps { font-family: "Courier New", monospace; color: #d06b6e; letter-spacing: .04em; }
+  .pied { text-align: center; color: var(--doux); font-size: .8rem; font-family: system-ui, sans-serif; padding: 18px 22px 26px; }
+  /* La prédiction : tout en bas, invisible tant qu'elle n'est pas révélée. */
+  #prediction { display: none; max-width: 700px; margin: 0 auto; padding: 0 22px 90px; text-align: center; }
+  #prediction.visible { display: block; }
+  #prediction h2 { text-align: left; }
+  #prediction img { max-width: 100%; border: 6px solid #efe8da; box-shadow: 0 14px 44px #000a; cursor: zoom-in; transform: rotate(.5deg); }
+  #prediction img.grande { width: 100%; cursor: zoom-out; transform: none; }
+  #prediction figcaption { color: var(--doux); font-size: .9rem; margin-top: 14px; font-style: italic; }
+  #debug { position: fixed; left: 8px; bottom: 8px; font-size: 11px; color: #6f665b; }
+</style>
+</head>
+<body>
+<header>
+  <small>Chronique criminelle</small>
+  <h1>L'affaire du manoir Valmont</h1>
+  <p>Six invités, une nuit d'orage, un seul coupable.</p>
+</header>
+
+<!-- ======== À PERSONNALISER : le texte de l'histoire ======== -->
+<article>
+  <div class="signature">Dossier reconstitué d'après les archives de l'enquête</div>
+
+  <p>Le manoir Valmont est de ces demeures où les murs gardent la mémoire des soirées. Ce samedi d'automne, on
+     y attendait six invités pour dîner. On n'y a retrouvé, au matin, qu'un seul d'entre eux debout : le
+     maître des lieux, immobile dans le hall, incapable de dire ce qui s'était passé.</p>
+
+  <p>La victime, un ami de la famille, avait été découverte à l'aube. Ni effraction, ni témoin. Seulement six
+     personnes enfermées par l'orage dans la même maison, chacune avec ses raisons, chacune avec ses mensonges.</p>
+
+  <h2>Les six invités</h2>
+  <div class="grille">
+    <div class="fiche"><img src="../assets/meurtrier1.jpg" alt=""><div><i>Militaire</i><b>Colonel Vance</b><span>Rentré des colonies, il ne se sépare jamais de sa canne.</span></div></div>
+    <div class="fiche"><img src="../assets/meurtrier2.jpg" alt=""><div><i>Aristocrate</i><b>Mme de Valmont</b><span>La maîtresse des lieux. Son éventail cache plus de secrets que son sourire.</span></div></div>
+    <div class="fiche"><img src="../assets/meurtrier3.jpg" alt=""><div><i>Archéologue</i><b>Prof. Sterling</b><span>Il cataloguait la collection du manoir depuis trois semaines.</span></div></div>
+    <div class="fiche"><img src="../assets/meurtrier4.jpg" alt=""><div><i>Banquier</i><b>M. Delacroix</b><span>Le coffre du bureau n'avait pas de secret pour lui.</span></div></div>
+    <div class="fiche"><img src="../assets/meurtrier5.jpg" alt=""><div><i>Journaliste</i><b>Mlle Beaumont</b><span>Venue pour un reportage, elle a surtout pris des notes… et des photos.</span></div></div>
+    <div class="fiche"><img src="../assets/meurtrier6.jpg" alt=""><div><i>Médecin légiste</i><b>Dr. Moreau</b><span>Le premier à avoir examiné la victime, avant même la police.</span></div></div>
+  </div>
+
+  <h2>Les armes retrouvées</h2>
+  <p>Six objets, six histoires. Chacun traînait dans une pièce de la maison, chacun aurait pu servir. La police
+     les a tous saisis. Un seul avait réellement été utilisé.</p>
+  <div class="grille">
+    <div class="fiche"><img src="../assets/arme1.jpg" alt=""><div><b>Le chandelier</b></div></div>
+    <div class="fiche"><img src="../assets/arme2.jpg" alt=""><div><b>Le poignard</b></div></div>
+    <div class="fiche"><img src="../assets/arme3.jpg" alt=""><div><b>La corde</b></div></div>
+    <div class="fiche"><img src="../assets/arme4.jpg" alt=""><div><b>Le revolver</b></div></div>
+    <div class="fiche"><img src="../assets/arme5.jpg" alt=""><div><b>La clé anglaise</b></div></div>
+    <div class="fiche"><img src="../assets/arme6.jpg" alt=""><div><b>Le tuyau de plomb</b></div></div>
+  </div>
+
+  <h2>Les lieux</h2>
+  <p>Neuf pièces, un parc détrempé et des portes que l'on entendait claquer toute la nuit. Les enquêteurs ont tout
+     fouillé, du billard à la cave, sans jamais être certains de la pièce où tout s'était joué.</p>
+  <div class="pieces">
+    <figure><img src="../assets/lieu1.jpg" alt=""><figcaption>Le salon</figcaption></figure>
+    <figure><img src="../assets/lieu2.jpg" alt=""><figcaption>La cuisine</figcaption></figure>
+    <figure><img src="../assets/lieu3.jpg" alt=""><figcaption>La bibliothèque</figcaption></figure>
+    <figure><img src="../assets/lieu4.jpg" alt=""><figcaption>La cave</figcaption></figure>
+    <figure><img src="../assets/lieu5.jpg" alt=""><figcaption>La véranda</figcaption></figure>
+    <figure><img src="../assets/lieu6.jpg" alt=""><figcaption>Le bureau</figcaption></figure>
+    <figure><img src="../assets/lieu7.jpg" alt=""><figcaption>Le billard</figcaption></figure>
+    <figure><img src="../assets/lieu8.jpg" alt=""><figcaption>La salle à manger</figcaption></figure>
+    <figure><img src="../assets/lieu9.jpg" alt=""><figcaption>Le hall d'entrée</figcaption></figure>
+  </div>
+
+  <h2>Le chronomètre du commissaire</h2>
+  <p>Le commissaire avait pour habitude de lancer son chronomètre à chaque événement important. Il l'avait
+     déclenché au premier cri, dans la nuit, et ne l'a arrêté qu'à l'extinction des lumières. Le dossier précise
+     que l'aiguille s'est immobilisée sur <b class="temps" data-temps-digital>00:12.07</b>,
+     soit <span data-temps-texte>12 secondes et 07 centièmes</span> : le temps exact qui sépare le cri du crime.
+     Aucun des six invités n'a jamais pu expliquer cette durée.</p>
+
+  <h2>Ce que dit le dossier</h2>
+  <p>Au bout de trois semaines, le commissaire a classé l'affaire sans la clore. Il avait pourtant tout réuni :
+     le coupable, l'arme et le lieu. Une seule feuille manquait : celle sur laquelle il les avait écrits la
+     première nuit, avant même que l'enquête commence.</p>
+  <p>Cette feuille, on la connaît par la photographie que le greffier en avait faite, par prudence. Elle est
+     reproduite ci-dessous, dans le dossier.</p>
+</article>
+<!-- ======== FIN DE LA PARTIE À PERSONNALISER ======== -->
+
+<figure id="prediction">
+  <h2>Pièce n° 1 du dossier</h2>
+  <img id="image" alt="Pièce n° 1 du dossier d'enquête">
+  <figcaption>Photographie du greffier, jointe au dossier.</figcaption>
+</figure>
+<div class="pied">Récit de fiction · Personnages et lieux imaginaires</div>
+<div id="debug"></div>
+<script src="../config.js"></script>
+<script src="../moteur.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Le dernier soir au Tapis Vert</title>
+<style>
+  :root { --or: #c9a24a; --fond: #0f1a14; --papier: #e9e3d3; --doux: #a9b3a6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--papier);
+         font-family: Georgia, "Times New Roman", serif; line-height: 1.75; }
+  .bandeau { height: 38vh; min-height: 220px; background: url(../assets/tapis1.jpg) center/cover;
+             position: relative; }
+  .bandeau::after { content: ""; position: absolute; inset: 0;
+                    background: linear-gradient(180deg, #0f1a1488, #0f1a14); }
+  .titre { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 2; text-align: center; padding: 0 20px; }
+  .titre small { color: var(--or); letter-spacing: .25em; text-transform: uppercase; font-size: .72rem;
+                 font-family: system-ui, sans-serif; }
+  .titre h1 { margin: 6px 0 0; font-weight: 400; font-size: clamp(1.7rem, 7vw, 2.6rem); line-height: 1.2; }
+  article { max-width: 680px; margin: 0 auto; padding: 8px 22px 40px; }
+  .signature { color: var(--doux); font-size: .85rem; font-family: system-ui, sans-serif; margin: 6px 0 26px; }
+  p { margin: 0 0 18px; }
+  p:first-of-type::first-letter { float: left; font-size: 3.6rem; line-height: .9; padding: 6px 10px 0 0; color: var(--or); }
+  blockquote { margin: 26px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--or); color: #d6cfb8; font-style: italic; }
+  h2 { font-weight: 400; color: var(--or); font-size: 1.25rem; margin: 34px 0 10px; }
+  .temps { font-family: "Courier New", monospace; color: var(--or); letter-spacing: .04em; }
+  hr { border: 0; border-top: 1px solid #2c3d32; margin: 34px 0; }
+  .pied { text-align: center; color: var(--doux); font-size: .8rem; font-family: system-ui, sans-serif; padding: 10px 0 30px; }
+  /* La prédiction : tout en bas, invisible tant qu'elle n'est pas révélée. */
+  #prediction { display: none; max-width: 680px; margin: 0 auto; padding: 0 22px 90px; text-align: center; }
+  #prediction.visible { display: block; }
+  #prediction img { max-width: 100%; border: 6px solid #f3efe4; box-shadow: 0 14px 44px #000a; cursor: zoom-in;
+                    transform: rotate(-.6deg); }
+  #prediction img.grande { width: 100%; cursor: zoom-out; transform: none; }
+  #prediction figcaption { color: var(--doux); font-size: .9rem; margin-top: 14px; font-style: italic; }
+  #debug { position: fixed; left: 8px; bottom: 8px; font-size: 11px; color: #6f7a6d; }
+</style>
+</head>
+<body>
+<div class="bandeau"><div class="titre"><small>Chronique des salles de jeu</small>
+  <h1>Le dernier soir au Tapis Vert</h1></div></div>
+
+<!-- ======== À PERSONNALISER : le texte de l'histoire ======== -->
+<article>
+  <div class="signature">Par la rédaction · Histoires de tripots et de tricheurs</div>
+
+  <p>On disait que le Tapis Vert ne fermait jamais. Au fond d'une impasse, derrière une porte sans enseigne, une salle
+     basse et enfumée accueillait chaque nuit les mêmes visages : des notaires pressés de se ruiner, des marins
+     de passage et quelques hommes qui, eux, ne perdaient jamais.</p>
+
+  <p>Parmi eux, un certain Marcel, que tout le monde appelait « le Gros » parce que personne n'avait jamais vu
+     sa main gauche. Il gagnait avec une régularité qui n'avait rien de la chance. Les dés roulaient pour lui,
+     les cartes tombaient dans l'ordre. Les anciens du quartier juraient qu'il glissait ses atouts dans la manche,
+     d'autres qu'il avait fait tailler ses dés dans l'os, avec un tout petit plomb caché sous une face.</p>
+
+  <blockquote>« Un joueur honnête gagne parfois. Un tricheur habile fait croire qu'il perd, juste assez. »</blockquote>
+
+  <h2>La partie</h2>
+  <p>Marcel avait un rituel que tout le monde connaissait : avant chaque donne, il posait sur le tapis un petit
+     chronomètre de laiton et le lançait d'un geste sec. « Pour que personne ne triche sur le temps »,
+     disait-il en riant, lui qui ne trichait que sur le reste.</p>
+
+  <p>Ce soir-là, l'enjeu était trop gros pour qu'on s'en tienne aux bonnes manières. Un armateur ruiné
+     misait la dernière traite de son navire. Marcel, tranquille, laissait couler le temps, un verre à la main.
+     Autour de la table, plus personne ne parlait. On n'entendait que le frottement des cartes et le claquement des dés
+     sur le bois.</p>
+
+  <p>Puis la lampe vacilla. Une seconde, pas plus. Quand elle reprit, les cartes étaient retournées, les dés
+     immobiles, et la chaise de Marcel, renversée. Il n'était plus dans la salle. Sa mise, elle,
+     était restée en place, et le chronomètre de laiton, arrêté de lui-même sur
+     <b class="temps" data-temps-digital>00:12.07</b> : <span data-temps-texte>12 secondes et 07 centièmes</span>.
+     Exactement le temps qu'avait duré la dernière donne.</p>
+
+  <h2>Ce que l'on a retrouvé</h2>
+  <p>La police n'a jamais su qui avait triché cette nuit-là, ni contre qui. Elle n'a gardé de l'affaire qu'un
+     détail troublant : sur la table, la main était déjà jouée. Quelqu'un avait choisi ses cartes et lancé ses dés
+     bien avant que la partie ne commence, comme s'il savait d'avance comment la soirée devait se terminer.</p>
+
+  <p>Le propriétaire du Tapis Vert a fait photographier la table au petit matin, avant qu'on y touche. C'est cette
+     image que l'on se transmet depuis, de joueur en joueur, avec la même question : <em>et si le hasard
+     n'existait pas ?</em></p>
+  <hr>
+  <div class="pied">Récit de fiction · Toute ressemblance avec des joueurs existants est fortuite</div>
+</article>
+<!-- ======== FIN DE LA PARTIE À PERSONNALISER ======== -->
+
+<figure id="prediction">
+  <img id="image" alt="La table du Tapis Vert, photographiée au petit matin">
+  <figcaption>La table du Tapis Vert, au petit matin.</figcaption>
+</figure>
+<div id="debug"></div>
+<script src="../config.js"></script>
+<script src="../moteur.js"></script>
+</body>
+</html>

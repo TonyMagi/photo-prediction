@@ -4,90 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Votre prédiction</title>
+<title>Atelier Lumière</title>
 <style>
-  :root { color-scheme: dark; }
-  html, body { height: 100%; margin: 0; background: #101114; color: #e8e8ec;
-               font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { min-height: 100%; display: flex; flex-direction: column; align-items: center;
-         justify-content: center; padding: 24px; box-sizing: border-box; text-align: center; }
-  h1 { font-size: 1.4rem; font-weight: 600; margin: 0 0 12px; }
-  p { margin: 0; color: #a9a9b3; line-height: 1.5; }
-  .point { width: 12px; height: 12px; border-radius: 50%; background: #7c8cff;
-           margin: 22px auto 0; animation: pulse 1.4s infinite ease-in-out; }
-  @keyframes pulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
-  img { max-width: 100%; max-height: 84vh; border-radius: 10px; box-shadow: 0 8px 40px #0008; cursor: zoom-in; }
-  img.grande { max-height: none; width: 100%; cursor: zoom-out; border-radius: 0; }
-  #debug { position: fixed; left: 8px; bottom: 8px; font-size: 11px; color: #6c6c78; }
+  :root { --accent: #b8863b; --fond: #faf8f4; --texte: #2b2a28; --doux: #6f6a62; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fond); color: var(--texte);
+         font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+  header { position: sticky; top: 0; background: #faf8f4ee; backdrop-filter: blur(6px);
+           border-bottom: 1px solid #e6e0d6; padding: 14px 22px; display: flex;
+           justify-content: space-between; align-items: center; z-index: 5; }
+  .logo { font-size: 1.15rem; letter-spacing: .12em; text-transform: uppercase; }
+  nav { font-family: system-ui, sans-serif; font-size: .85rem; color: var(--doux); display: flex; gap: 16px; }
+  nav span { cursor: default; }
+  .hero { min-height: 68vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+          text-align: center; padding: 48px 24px;
+          background: linear-gradient(160deg, #e9dcc4 0%, #d9c3a0 45%, #c2a073 100%); }
+  .hero h1 { font-weight: 400; font-size: clamp(2rem, 7vw, 3.4rem); margin: 0 0 14px; letter-spacing: .02em; }
+  .hero p { margin: 0; max-width: 34ch; color: #4d4638; font-size: 1.1rem; }
+  section { padding: 56px 24px; max-width: 760px; margin: 0 auto; }
+  section h2 { font-weight: 400; font-size: 1.6rem; margin: 0 0 16px; color: var(--accent); }
+  .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; margin-top: 18px; }
+  .carte { background: #fff; border: 1px solid #ece5d8; border-radius: 6px; padding: 18px; }
+  .carte h3 { margin: 0 0 6px; font-weight: 400; font-size: 1.1rem; }
+  .carte p { margin: 0; color: var(--doux); font-size: .95rem; }
+  .galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+  .galerie img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; display: block; }
+  footer { text-align: center; padding: 36px 24px 56px; color: var(--doux); font-family: system-ui, sans-serif;
+           font-size: .85rem; border-top: 1px solid #e6e0d6; }
+  /* La prédiction : tout en bas de la page, invisible tant qu'elle n'est pas révélée. */
+  #prediction { display: none; max-width: 760px; margin: 0 auto; padding: 8px 24px 90px; text-align: center; }
+  #prediction.visible { display: block; }
+  #prediction h2 { font-weight: 400; font-size: 1.3rem; color: var(--accent); margin: 0 0 14px; }
+  #prediction img { max-width: 100%; border-radius: 6px; box-shadow: 0 10px 40px #0003; cursor: zoom-in; }
+  #prediction img.grande { cursor: zoom-out; width: 100%; }
+  #debug { position: fixed; left: 8px; bottom: 8px; font-size: 11px; color: #9a948a; }
 </style>
 </head>
 <body>
-<main id="scene">
-  <h1>Votre prédiction</h1>
-  <p>Elle apparaîtra ici dans un instant.</p>
-  <div class="point"></div>
-</main>
+
+<!-- ============ À PERSONNALISER : le faux site (tout le texte ci-dessous peut être changé) ============ -->
+<header>
+  <div class="logo">Atelier Lumière</div>
+  <nav><span>Accueil</span><span>Portfolio</span><span>Contact</span></nav>
+</header>
+
+<div class="hero">
+  <h1>Atelier Lumière</h1>
+  <p>Portraits, mariages et reportages. La lumière avant tout.</p>
+</div>
+
+<section>
+  <h2>À propos</h2>
+  <p>Photographe indépendant depuis plus de dix ans, je capture les instants simples avec une lumière naturelle.
+     Chaque séance est pensée comme une rencontre : on prend le temps, on discute, on laisse venir l'image.</p>
+</section>
+
+<section>
+  <h2>Prestations</h2>
+  <div class="cartes">
+    <div class="carte"><h3>Portraits</h3><p>Séance en studio ou en extérieur, retouches comprises.</p></div>
+    <div class="carte"><h3>Événements</h3><p>Mariages, anniversaires, soirées d'entreprise.</p></div>
+    <div class="carte"><h3>Reportages</h3><p>Un regard documentaire sur votre projet.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Portfolio</h2>
+  <div class="galerie"><img src="assets/lieu1.jpg" alt=""><img src="assets/lieu3.jpg" alt=""><img src="assets/lieu5.jpg" alt=""><img src="assets/lieu6.jpg" alt=""><img src="assets/lieu8.jpg" alt=""><img src="assets/lieu9.jpg" alt=""></div>
+</section>
+
+<section>
+  <h2>Contact</h2>
+  <p>Pour un devis ou une question, écrivez-moi : la réponse arrive sous deux jours.</p>
+</section>
+
+<footer>© Atelier Lumière · Tous droits réservés</footer>
+<!-- ============ FIN DE LA PARTIE À PERSONNALISER ============ -->
+
+<div id="prediction">
+  <h2>Dernière image</h2>
+  <img id="image" alt="">
+</div>
 <div id="debug"></div>
 
-<script>
-// À REMPLACER : adresse de l'application web Apps Script (se termine par /exec)
-const API_URL = 'https://script.google.com/macros/s/AKfycbyGckJdlxC3Do08PmJgeejc-DI732Yb2BgSn1lNL1Q9l5IS0jk1C3jifCWZXTpw6d5bZg/exec';
-
-const jeton = location.hash.slice(1);                 // le jeton reste dans le navigateur, hors journaux du site
-const debug = location.search.indexOf('debug') >= 0;  // ?debug affiche la méthode et le délai
-const scene = document.getElementById('scene');
-const zoneDebug = document.getElementById('debug');
-
-function jsonp(url) {
-  return new Promise(function (resolve, reject) {
-    const nom = 'cb' + Math.random().toString(36).slice(2);
-    const s = document.createElement('script');
-    const minuteur = setTimeout(function () { nettoyer(); reject(new Error('délai')); }, 15000);
-    function nettoyer() { clearTimeout(minuteur); delete window[nom]; s.remove(); }
-    window[nom] = function (d) { nettoyer(); resolve(d); };
-    s.onerror = function () { nettoyer(); reject(new Error('réseau')); };
-    s.src = url + '&callback=' + nom;
-    document.head.appendChild(s);
-  });
-}
-
-async function lire() {
-  const url = API_URL + '?action=get&token=' + encodeURIComponent(jeton) + '&_=' + Date.now();
-  const t0 = performance.now();
-  let methode = 'fetch';
-  let donnees;
-  try {
-    const r = await fetch(url);
-    donnees = await r.json();
-  } catch (e) {
-    methode = 'jsonp';
-    donnees = await jsonp(url);
-  }
-  if (debug) zoneDebug.textContent = methode + ' · ' + Math.round(performance.now() - t0) + ' ms';
-  return donnees;
-}
-
-function afficher(d) {
-  scene.innerHTML = '';
-  const img = document.createElement('img');
-  img.alt = 'Votre prédiction';
-  img.src = 'data:' + d.mime + ';base64,' + d.data;
-  img.onclick = function () { img.classList.toggle('grande'); };
-  scene.appendChild(img);
-}
-
-async function boucle() {
-  if (!jeton) {
-    scene.innerHTML = '<h1>Lien incomplet</h1><p>Ouvrez le lien tel qu’il figure dans votre e-mail.</p>';
-    return;
-  }
-  try {
-    const d = await lire();
-    if (d && d.state === 'revealed') { afficher(d); return; }
-  } catch (e) { /* on réessaie */ }
-  setTimeout(boucle, 6000);
-}
-boucle();
-</script>
+<script src="config.js"></script>
+<script src="moteur.js"></script>
 </body>
 </html>
