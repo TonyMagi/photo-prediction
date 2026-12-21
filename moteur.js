@@ -12,6 +12,7 @@
   })();
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-casino]'), function (e) { if (window.CASINO_NOM) e.textContent = window.CASINO_NOM; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-manoir]'), function (e) { if (window.MANOIR_NOM) e.textContent = window.MANOIR_NOM; });
 
   var jeton = location.hash.slice(1);        // le jeton reste dans le navigateur, hors journaux du site
   var API = window.API_URL;
