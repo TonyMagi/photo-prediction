@@ -1,6 +1,6 @@
 // À REMPLACER : adresse de l'application web Apps Script (se termine par /exec).
 // Ce fichier est partagé par toutes les pages : on ne la change qu'ici.
-window.API_URL = 'https://script.google.com/macros/s/AKfycbyGckJdlxC3Do08PmJgeejc-DI732Yb2BgSn1lNL1Q9l5IS0jk1C3jifCWZXTpw6d5bZg/exec';
+window.API_URL = 'COLLER_ICI_ADRESSE_APPS_SCRIPT';
 
 // Temps du chronomètre truqué, en millisecondes. Il doit être IDENTIQUE à celui réglé dans l'application
 // (Configuration > Chronomètre truqué, qui affiche la valeur à recopier). 12070 = 12 secondes et 7 centièmes.
