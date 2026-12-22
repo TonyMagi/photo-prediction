@@ -72,21 +72,17 @@
     img.src = 'data:' + d.mime + ';base64,' + d.data;
     img.onclick = function () { img.classList.toggle('grande'); };
     var fig = document.getElementById('prediction');
-    fig.classList.remove('attente');
     fig.classList.add('visible');
   }
 
   async function boucle() {
     if (!jeton) { note('ERREUR : pas de jeton dans le lien (la partie après #)'); return; }
-    var cadre = document.getElementById('prediction');
-    if (cadre) cadre.classList.add('attente');
     note('jeton : ' + jeton.length + ' caractères · serveur : ' + (API || '(vide)').slice(0, 45) + '…');
     try {
       var d = await lire();
       if (d && d.state === 'revealed') { afficher(d); return; }
-      if (cadre) cadre.classList.remove('attente');   // pas encore révélée : rien à montrer
-    } catch (e) { note('erreur : ' + e.message); if (cadre) cadre.classList.remove('attente'); }
-    setTimeout(boucle, 6000);
+    } catch (e) { note('erreur : ' + e.message); }
+    setTimeout(boucle, 4000);
   }
   boucle();
 })();

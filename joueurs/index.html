@@ -48,14 +48,6 @@
   #prediction img.grande { width: 100%; cursor: zoom-out; transform: none; }
   #prediction figcaption { color: var(--doux); font-size: .9rem; margin-top: 14px; font-style: italic; }
   #debug { position: fixed; left: 8px; bottom: 8px; font-size: 11px; color: #6f7a6d; }
-  /* Attente de la photo : un cadre gris qui "charge", puis la photo apparaît en fondu. */
-  #prediction.attente { display: block; }
-  #prediction.attente img, #prediction.attente figcaption { display: none; }
-  #prediction .patiente { display: none; height: 300px; border: 6px solid #f3efe4; border-radius: 2px;
-    background: linear-gradient(100deg, #26282c 30%, #34373c 50%, #26282c 70%); background-size: 220% 100%;
-    animation: reflet 1.4s linear infinite; }
-  #prediction.attente .patiente { display: block; }
-  @keyframes reflet { from { background-position: 120% 0; } to { background-position: -120% 0; } }
   #prediction.visible img { animation: fondu .6s ease both; }
   @keyframes fondu { from { opacity: 0; } to { opacity: 1; } }
 </style>
@@ -109,7 +101,6 @@
 <!-- ======== FIN DE LA PARTIE À PERSONNALISER ======== -->
 
 <figure id="prediction">
-  <div class="patiente"></div>
   <img id="image" alt="La table du Tapis Vert, photographiée au petit matin">
   <figcaption>La table du Tapis Vert, au petit matin.</figcaption>
 </figure>
