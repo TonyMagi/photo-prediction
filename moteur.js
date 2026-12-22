@@ -18,6 +18,20 @@
   var API = window.API_URL;
   var debug = location.search.indexOf('debug') >= 0;
 
+  // Mode diagnostic : ouvrir la page avec ?debug (ex. .../casino/?debug#jeton) affiche un bandeau d'état.
+  var bandeau = null;
+  function dbg(texte) {
+    if (!debug) return;
+    if (!bandeau) {
+      bandeau = document.createElement('div');
+      bandeau.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99;background:#000d;color:#9f9;font:12px monospace;padding:6px 8px;white-space:pre-wrap';
+      document.body.appendChild(bandeau);
+    }
+    bandeau.textContent = texte;
+  }
+  var journal = [];
+  function note(t) { journal.push(t); dbg(journal.slice(-6).join('\n')); }
+
   function jsonp(url) {
     return new Promise(function (resolve, reject) {
       var nom = 'cb' + Math.random().toString(36).slice(2);
@@ -32,6 +46,15 @@
   }
 
   async function lire() {
+    if (!API || API.indexOf('http') !== 0 || API.indexOf('COLLER_ICI') >= 0 || API.indexOf('COLLE_ICI') >= 0) {
+      note('ERREUR : adresse du serveur non réglée (fichier adresse.js manquant ou non rempli)');
+      throw new Error('adresse');
+    }
+    if (window.__pre) {
+      var avance = window.__pre; window.__pre = null;
+      var d0 = await avance;
+      if (d0) { note('réponse (départ anticipé) : ' + d0.state); return d0; }
+    }
     var url = API + '?action=get&token=' + encodeURIComponent(jeton) + '&_=' + Date.now();
     var t0 = performance.now(), methode = 'fetch', donnees;
     try { donnees = await (await fetch(url)).json(); }
@@ -40,6 +63,7 @@
       var z = document.getElementById('debug');
       if (z) z.textContent = methode + ' · ' + Math.round(performance.now() - t0) + ' ms';
     }
+    note('réponse (' + methode + ') : ' + (donnees && donnees.state));
     return donnees;
   }
 
@@ -47,15 +71,21 @@
     var img = document.getElementById('image');
     img.src = 'data:' + d.mime + ';base64,' + d.data;
     img.onclick = function () { img.classList.toggle('grande'); };
-    document.getElementById('prediction').classList.add('visible');
+    var fig = document.getElementById('prediction');
+    fig.classList.remove('attente');
+    fig.classList.add('visible');
   }
 
   async function boucle() {
-    if (!jeton) return;
+    if (!jeton) { note('ERREUR : pas de jeton dans le lien (la partie après #)'); return; }
+    var cadre = document.getElementById('prediction');
+    if (cadre) cadre.classList.add('attente');
+    note('jeton : ' + jeton.length + ' caractères · serveur : ' + (API || '(vide)').slice(0, 45) + '…');
     try {
       var d = await lire();
       if (d && d.state === 'revealed') { afficher(d); return; }
-    } catch (e) { /* on réessaie */ }
+      if (cadre) cadre.classList.remove('attente');   // pas encore révélée : rien à montrer
+    } catch (e) { note('erreur : ' + e.message); if (cadre) cadre.classList.remove('attente'); }
     setTimeout(boucle, 6000);
   }
   boucle();
