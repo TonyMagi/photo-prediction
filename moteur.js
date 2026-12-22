@@ -7,6 +7,9 @@
     function d2(n) { return (n < 10 ? '0' : '') + n; }
     var digital = d2(m) + ':' + d2(s) + '.' + d2(cs);
     var texte = (m ? m + ' min ' : '') + s + ' secondes et ' + d2(cs) + ' centièmes';
+    // « 12h07 » : les secondes deviennent les heures, les centièmes les minutes (12,07 s -> 12h07).
+    var heure = s + 'h' + d2(cs);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-heure]'), function (e) { e.textContent = heure; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-temps-digital]'), function (e) { e.textContent = digital; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-temps-texte]'), function (e) { e.textContent = texte; });
   })();
