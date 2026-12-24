@@ -82,10 +82,19 @@
     if (!jeton) { note('ERREUR : pas de jeton dans le lien (la partie après #)'); return; }
     note('jeton : ' + jeton.length + ' caractères · serveur : ' + (API || '(vide)').slice(0, 45) + '…');
     try {
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(jeton)).then(function (b) {
+        var h = Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+        note('empreinte du jeton : ' + h.slice(0, 6));
+      });
+    } catch (e) {}
+    try {
       var d = await lire();
       if (d && d.state === 'revealed') { afficher(d); return; }
     } catch (e) { note('erreur : ' + e.message); }
-    setTimeout(boucle, 4000);
+    // Rythme adaptatif : rapide au début, plus calme si l'attente dure.
+    var attendu = Date.now() - debutAttente;
+    setTimeout(boucle, attendu < 180000 ? 4000 : attendu < 600000 ? 8000 : 15000);
   }
+  var debutAttente = Date.now();
   boucle();
 })();
