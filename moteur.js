@@ -33,7 +33,7 @@
     bandeau.textContent = texte;
   }
   var journal = [];
-  function note(t) { journal.push(t); dbg(journal.slice(-6).join('\n')); }
+  function note(t) { var h = new Date(); t = ('0' + h.getHours()).slice(-2) + ':' + ('0' + h.getMinutes()).slice(-2) + ':' + ('0' + h.getSeconds()).slice(-2) + ' ' + t; journal.push(t); dbg(journal.slice(-6).join('\n')); }
 
   function jsonp(url) {
     return new Promise(function (resolve, reject) {
@@ -89,12 +89,19 @@
     } catch (e) {}
     try {
       var d = await lire();
-      if (d && d.state === 'revealed') { afficher(d); return; }
+      if (d && d.state === 'revealed') { termine = true; afficher(d); return; }
     } catch (e) { note('erreur : ' + e.message); }
     // Rythme adaptatif : rapide au début, plus calme si l'attente dure.
     var attendu = Date.now() - debutAttente;
-    setTimeout(boucle, attendu < 180000 ? 4000 : attendu < 600000 ? 8000 : 15000);
+    clearTimeout(minuterie);
+    minuterie = setTimeout(boucle, attendu < 180000 ? 4000 : attendu < 600000 ? 8000 : 15000);
   }
-  var debutAttente = Date.now();
+  var debutAttente = Date.now(), minuterie = null, termine = false;
+  // Un navigateur de téléphone gèle les minuteurs d'une page en arrière-plan ou écran éteint :
+  // dès que la page redevient visible, on interroge tout de suite le serveur.
+  function reveil() { if (!document.hidden && !termine) { clearTimeout(minuterie); boucle(); } }
+  document.addEventListener('visibilitychange', reveil);
+  window.addEventListener('focus', reveil);
+  window.addEventListener('pageshow', reveil);
   boucle();
 })();
