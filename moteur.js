@@ -58,7 +58,7 @@
       var d0 = await avance;
       if (d0) { note('réponse (départ anticipé) : ' + d0.state); return d0; }
     }
-    var url = API + '?action=get&token=' + encodeURIComponent(jeton) + '&_=' + Date.now();
+    var url = API + '?action=get&token=' + encodeURIComponent(jeton) + '&_=' + Date.now() + (debug ? '&debug=1' : '');
     var t0 = performance.now(), methode = 'fetch', donnees;
     try { donnees = await (await fetch(url)).json(); }
     catch (e) { methode = 'jsonp'; donnees = await jsonp(url); }
@@ -66,7 +66,7 @@
       var z = document.getElementById('debug');
       if (z) z.textContent = methode + ' · ' + Math.round(performance.now() - t0) + ' ms';
     }
-    note('réponse (' + methode + ') : ' + (donnees && donnees.state));
+    note('réponse (' + methode + ') : ' + (donnees && donnees.state) + (donnees && donnees.diag ? ' — ' + donnees.diag : '') + (donnees && donnees.limite ? ' — limite de lectures atteinte' : ''));
     return donnees;
   }
 
